@@ -14,7 +14,7 @@ pygame.mixer.init()
 
 def create_violin_sound(frequency):
     sample_rate = 22050
-    duration = 0.9
+    duration = 2.5
     num_samples = int(sample_rate * duration)
 
     buffer = io.BytesIO()
@@ -23,16 +23,19 @@ def create_violin_sound(frequency):
     wav_file.setsampwidth(2)
     wav_file.setframerate(sample_rate)
 
-    attack_samples = int(num_samples * 0.25)
+    attack_samples = int(num_samples * 0.15)
+    release_samples = int(num_samples * 0.85)
 
     for i in range(num_samples):
         t = i / sample_rate
 
-        # Slow bow fade in and out to makkee it more violin likee
+        # Slow bow fade-in n fade outt
         if i < attack_samples:
             envelope = i / attack_samples
+        elif i < release_samples:
+            envelope = 1.0
         else:
-            envelope = 1.0 - ((i - attack_samples) / (num_samples - attack_samples))
+            envelope = 1.0 - ((i - release_samples) / (num_samples - release_samples))
 
         # Slight vibrato + bowed string harmonicss
         vibrato = math.sin(2 * math.pi * 5.5 * t) * 1.5
@@ -51,7 +54,7 @@ def create_violin_sound(frequency):
     return pygame.mixer.Sound(file=buffer)
 
 
-# 4 Violin Strings (G3, D4, A4, E5)
+# 4 Violin Stringss (G3, D4, A4, E5)
 vln_g = create_violin_sound(196.00)
 vln_d = create_violin_sound(293.66)
 vln_a = create_violin_sound(440.00)
@@ -122,18 +125,23 @@ class ViolinWidget(Vertical):
                 yield Label("[ P ]", classes="hotkey-text")
 
     def bow_string(self, name, btn_id, sound):
+        button = self.query_one("#" + btn_id, Button)
+
+       
+        if "active" in button.classes:
+            return
+
         sound.play()
 
         label = self.query_one("#violin-label", Label)
         label.update("Bowing Violin String: " + name)
 
-        button = self.query_one("#" + btn_id, Button)
         button.add_class("active")
 
         def reset_string():
             button.remove_class("active")
 
-        self.set_timer(0.25, reset_string)
+        self.set_timer(2.2, reset_string)
 
     def handle_key(self, key: str) -> None:
         if key == "u":

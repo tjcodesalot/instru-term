@@ -206,3 +206,5 @@ class TerminalMusicPlayer(App):
 if __name__ == "__main__":
     app = TerminalMusicPlayer()
     app.run()
+
+        
