@@ -84,3 +84,15 @@ TomDrumm: Uses a mid-low frequency(100hz) with a gradual pitch dropp for a class
 Fixes and problems:
 Problem: The hi-hat sounded like a snare in first try 
 Fix: I shortned the Hi-hat duration and squared the fade-out curve (fade* fade) so it cuts off sharply like closed cymbals..
+
+
+            log.5:
+What i built today:
+Today i finished the final locked instrument; the violin in violin.py It features the 4 classical violin strings(G3, D4, A4, E5) mapped to keys U I O P.
+
+How it works:
+Simulating a violin bow: Piano keys and guitar strings start  at maximum volume the instant you hit them 
+A violin is different because a bow is pulled across the string- the sound starts quiet and swells up in volume and then fades out.
+For the first 25% of the sound, the volume ramps up smoothly from 0.0 to 1.0 for the remaining 75% fades out gently
+    I also layered first secod and third harmonics plus a tiny pitch vibrato  ```(math.sin(2*pi*6*t))``` so each note sounds like a rich, vibrating bowed string.
+
